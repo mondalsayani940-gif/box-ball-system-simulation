@@ -9,7 +9,7 @@ This project investigates four questions:
 1. Does BBS time evolution preserve the total number of balls?
 2. Is the soliton spectrum invariant under the dynamics?
 3. How do the mean number of solitons and the longest soliton depend on initial ball density?
-4. How does longest-soliton behaviour change below, near, and above the critical density \(p=1/2\)?
+4. How does the distribution of the longest soliton change across different initial ball densities?
 
 ## Mathematical Background
 
