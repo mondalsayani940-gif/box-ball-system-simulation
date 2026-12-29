@@ -1,38 +1,92 @@
 # Takahashi–Satsuma Box–Ball System: Simulation and Soliton Statistics
 
-A reproducible Python project implementing the capacity-one Takahashi–Satsuma box–ball system (BBS), testing conservation laws, and studying soliton statistics under Bernoulli random initial conditions.
+A reproducible computational study of the **Takahashi–Satsuma Box–Ball System (BBS)**, a one-dimensional integrable cellular automaton. This project implements carrier-based dynamics, investigates soliton decomposition, verifies conservation laws, and explores statistical behaviour under Bernoulli random initial configurations using Python.
 
-## Research questions
+## Research Objectives
 
-1. Does one BBS time step conserve the total number of balls?
-2. Is the soliton spectrum preserved by the dynamics?
-3. How do the mean number of solitons and the longest soliton vary with initial ball density?
-4. Do simulations show different longest-soliton scaling below, at, and above density 1/2?
+This project investigates four questions:
 
-## Mathematical model
+1. Does BBS time evolution preserve the total number of balls?
+2. Is the soliton spectrum invariant under the dynamics?
+3. How do the mean number of solitons and the longest soliton depend on initial ball density?
+4. How does longest-soliton behaviour change below, near, and above the critical density \(p=1/2\)?
 
-A configuration is a finite binary sequence `eta = (eta_1, ..., eta_n)`, where `1` denotes a ball and `0` an empty box. It is embedded in an infinite line of empty boxes.
+## Mathematical Background
 
-One time step is a left-to-right carrier sweep:
+A BBS configuration is represented by a finite binary sequence
 
-- Start with an empty carrier.
-- At an occupied box, pick up its ball.
-- At an empty box, deposit one ball if the carrier is nonempty.
-- Continue through enough empty boxes for the carrier to become empty.
+\[
+\eta=(\eta_1,\eta_2,\ldots,\eta_n),
+\]
 
-An isolated block of `s` consecutive balls followed by at least `s` empty boxes translates `s` sites to the right in one time step. Such a travelling wave is an `s`-soliton.
+where 1 represents a ball and 0 represents an empty box.
 
-### Soliton decomposition by 10-elimination
+The system evolves through a carrier-based update:
 
-For a finite binary word, repeatedly remove all non-overlapping adjacent `10` pairs. Let `rho_k` be the number of pairs removed in round `k` (rounds are numbered from 1). Then:
+- The carrier picks up a ball whenever it encounters an occupied box.
+- It deposits a ball at an empty box whenever it carries at least one ball.
+- The process continues until the carrier becomes empty.
 
-- `rho_k` is the number of solitons of size at least `k`;
-- the number of solitons of size exactly `k` is `rho_k - rho_(k+1)`;
-- the longest soliton size is the number of nonempty elimination rounds.
+An isolated block of \(s\) consecutive balls followed by at least \(s\) empty boxes moves \(s\) sites to the right in one time step. This travelling structure is called an **\(s\)-soliton**.
 
-This gives a convenient algorithmic soliton spectrum. The project tests that this spectrum is invariant under BBS time evolution.
+### Soliton Decomposition: 10-Elimination
 
-## Repository structure
+The soliton structure is extracted by repeatedly removing all non-overlapping adjacent `10` pairs.
+
+Let \(\rho_k\) denote the number of pairs removed in elimination round \(k\). Then:
+
+- \(\rho_k\) counts solitons of size at least \(k\).
+- The number of solitons of size exactly \(k\) is \(\rho_k-\rho_{k+1}\).
+- The number of nonempty elimination rounds gives the longest soliton size.
+
+This procedure provides an algorithmic representation of the soliton spectrum.
+
+## Computational Methodology
+
+### 1. BBS Simulation
+
+Implemented a carrier-based update algorithm in Python to evolve binary configurations and investigate soliton propagation.
+
+### 2. Conservation-Law Verification
+
+Developed automated tests to examine:
+
+- Conservation of total ball number.
+- Conservation of the soliton spectrum.
+- Completion of the carrier sweep.
+- Translation of isolated solitons.
+
+### 3. Monte Carlo Experiments
+
+Generated independent Bernoulli random initial configurations across nine densities:
+
+\[
+p\in\{0.1,0.2,\ldots,0.9\}.
+\]
+
+For each density, the experiment records:
+
+- Total number of balls.
+- Number of solitons.
+- Longest soliton size.
+- Soliton-size distribution.
+
+Statistical summaries include sample means and standard deviations.
+
+## Experimental Results
+
+The numerical experiments investigate how soliton statistics change as the initial density varies.
+
+Two primary quantities are analysed:
+
+1. Mean number of solitons versus initial density.
+2. Mean longest-soliton size versus initial density.
+
+The generated figures and CSV datasets are available in the `results/` directory.
+
+**Interpretation:** These experiments provide finite-size numerical observations. They should not be interpreted as proofs of asymptotic scaling laws or phase-transition behaviour.
+
+## Repository Structure
 
 ```text
 box-ball-system-simulation/
@@ -50,48 +104,51 @@ box-ball-system-simulation/
 │   └── plot_trajectory.py
 ├── tests/
 │   └── test_bbs.py
-├── results/
-│   ├── figures/
-│   └── tables/
-└── notebooks/
-    └── 01_box_ball_system_exploration.ipynb
+├── notebooks/
+│   └── 01_box_ball_system_exploration.ipynb
+└── results/
+    ├── figures/
+    └── tables/
 ```
 
-## Setup
+## Installation
 
 Python 3.10 or later is recommended.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mondalsayani940-gif/box-ball-system-simulation.git
+cd box-ball-system-simulation
+```
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate it on Windows PowerShell:
 
-**Windows PowerShell**
 ```powershell
 .venv\Scripts\Activate.ps1
-```
-
-**macOS / Linux**
-```bash
-source .venv/bin/activate
 ```
 
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Run the project
+## Running the Project
 
-Run unit tests:
+Run automated tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Run explicit conservation checks:
+Run conservation checks:
 
 ```bash
 python scripts/run_conservation_tests.py
@@ -103,43 +160,47 @@ Run Monte Carlo experiments:
 python scripts/run_density_experiment.py
 ```
 
-Optional: save a space-time diagram for a sample configuration:
+Generate a space-time trajectory plot:
 
 ```bash
 python scripts/plot_trajectory.py
 ```
 
-Generated CSV files are saved in `results/tables/`; plots are saved in `results/figures/`.
+For interactive exploration, open:
 
-## Monte Carlo design
+```text
+notebooks/01_box_ball_system_exploration.ipynb
+```
 
-For each density `p`, the initial state consists of `N` independent Bernoulli(p) sites. Each replicate is an independent configuration. The experiment records:
+Generated CSV files are stored in `results/tables/`, while plots are stored in `results/figures/`.
 
-- total number of balls;
-- total number of solitons;
-- longest soliton size;
-- counts of solitons of each size.
+## Validation Strategy
 
-The default density grid includes values below, at, and above `p = 0.5`. The random seed is fixed for reproducibility.
+The implementation is tested against the following properties:
 
-**Important interpretation:** the simulations are finite-size numerical experiments, not proofs of asymptotic theorems. In particular, results near and above `p = 0.5` can be sensitive to system size. The project should report sample means, standard deviations, and uncertainty intervals rather than making claims from one run.
+1. **Mass conservation:** total ball number remains unchanged after an update.
+2. **Carrier completion:** the carrier becomes empty after processing the padded configuration.
+3. **Soliton-spectrum conservation:** the soliton-size multiset remains unchanged under BBS evolution.
+4. **Isolated soliton motion:** an isolated soliton of size \(s\) translates \(s\) sites to the right in one update.
 
-## Validation strategy
-
-The code checks:
-
-1. **Mass conservation:** the number of balls is unchanged after every update.
-2. **Carrier empty at sweep completion:** the carrier has deposited all balls into the padded empty tail.
-3. **Soliton-spectrum conservation:** the multiset of soliton sizes is unchanged by a BBS update.
-4. **Isolated soliton motion:** a block of `s` balls followed by `s` empty boxes shifts right by `s` sites.
-
-The finite simulation uses a sufficiently long empty tail to represent the infinite empty lattice for each update.
+The finite computational implementation uses a sufficiently long empty tail to represent the infinite empty lattice.
 
 ## References
 
-- D. Takahashi and J. Matsukidaira, “Box and ball system with a carrier and ultradiscrete modified KdV equation,” *Journal of Physics A: Mathematical and General*, 30 (1997), L733–L739. [DOI](https://doi.org/10.1088/0305-4470/30/21/005).
-- L. Levine, H. Lyu and J. Pike, “Double jump phase transition in a soliton cellular automaton.” [Preprint](https://lionellevine.github.io/box-ball.pdf). This work studies random initial configurations and the longest-soliton regimes around density 1/2.
+1. D. Takahashi and J. Matsukidaira, “Box and ball system with a carrier and ultradiscrete modified KdV equation,” *Journal of Physics A: Mathematical and General*, 30 (1997), L733–L739. [DOI](https://doi.org/10.1088/0305-4470/30/21/005).
 
-## Scope and limitations
+2. L. Levine, H. Lyu and J. Pike, “Double jump phase transition in a soliton cellular automaton.” [Preprint](https://lionellevine.github.io/box-ball.pdf).
 
-This repository implements the standard capacity-one, binary BBS on a finite initial word embedded in an otherwise empty infinite lattice. It does not implement periodic boundary conditions, box capacity greater than one, or a finite-capacity carrier.
+## Scope and Limitations
+
+This project implements the standard capacity-one binary BBS on a finite initial configuration embedded in an otherwise empty infinite lattice.
+
+It does not currently implement periodic boundary conditions, box capacity greater than one, or a finite-capacity carrier.
+
+The numerical experiments are finite-size simulations and are intended to support computational investigation of soliton statistics rather than establish general mathematical theorems.
+
+---
+
+**Author:** Sayani Mondal  
+**Project:** Computational Mathematics, Cellular Automata and Statistical Simulation  
+**Language:** Python  
