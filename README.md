@@ -100,6 +100,19 @@ The figures are generated using the simulation scripts and are available in the 
 
 **Interpretation:** These experiments provide finite-size numerical observations. They should not be interpreted as proofs of asymptotic scaling laws or phase-transition behaviour.
 
+### Numerical Data and Statistical Summary
+
+The simulation generates two datasets:
+
+| File | Description |
+|---|---|
+| [density_summary.csv](results/tables/density_summary.csv) | Aggregated statistics for each initial density, including mean and standard deviation of soliton counts and longest-soliton sizes. |
+| [density_replicates.csv](results/tables/density_replicates.csv) | Individual Monte Carlo observations, including ball counts, soliton counts and longest-soliton sizes. |
+
+The datasets enable further statistical analysis, comparison across initial densities, and reproducibility of the computational experiments.
+
+
+
 ## Repository Structure
 
 ```text
