@@ -111,6 +111,35 @@ The simulation generates two datasets:
 
 The datasets enable further statistical analysis, comparison across initial densities, and reproducibility of the computational experiments.
 
+### Numerical Results
+
+Monte Carlo simulations were conducted using 300 boxes and 100 independent repetitions for each initial density.
+
+| Density (p) | Mean soliton count | SD | Mean longest soliton | SD |
+|:---:|---:|---:|---:|---:|
+| 0.1 | 26.45 | 4.33 | 2.21 | 0.66 |
+| 0.2 | 47.87 | 5.42 | 3.51 | 0.95 |
+| 0.3 | 62.58 | 4.48 | 5.20 | 1.50 |
+| 0.4 | 71.73 | 4.42 | 8.74 | 3.10 |
+| 0.5 | 74.87 | 4.78 | 21.18 | 8.46 |
+| 0.6 | 72.65 | 5.04 | 67.25 | 16.10 |
+| 0.7 | 63.14 | 4.99 | 122.55 | 16.08 |
+| 0.8 | 48.06 | 5.06 | 180.72 | 13.51 |
+| 0.9 | 28.08 | 4.52 | 240.03 | 9.77 |
+
+*SD denotes sample standard deviation across the 100 independent repetitions.*
+
+### Statistical Observations
+
+1. **Soliton count:** The mean number of solitons increases from density 0.1, reaches a maximum of 74.87 at density 0.5, and subsequently decreases.
+
+2. **Longest soliton:** The mean longest-soliton size increases substantially with density, from 2.21 at density 0.1 to 240.03 at density 0.9.
+
+3. **Different statistical behaviours:** The number of solitons and the longest-soliton size exhibit distinct density-dependent trends.
+
+4. **Finite-size effects:** These observations are based on configurations of length 300 and should not be interpreted as proof of asymptotic scaling or a phase transition.
+
+
 
 
 ## Repository Structure
