@@ -112,7 +112,6 @@ The simulation generates two datasets:
 The datasets enable further statistical analysis, comparison across initial densities, and reproducibility of the computational experiments.
 
 ### Numerical Results
-## Numerical Results
 
 Monte Carlo experiments were conducted using Bernoulli initial configurations with:
 
