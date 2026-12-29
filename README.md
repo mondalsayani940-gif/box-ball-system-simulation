@@ -15,9 +15,7 @@ This project investigates four questions:
 
 A BBS configuration is represented by a finite binary sequence
 
-\[
-\eta=(\eta_1,\eta_2,\ldots,\eta_n),
-\]
+$\eta = (\eta_1, \eta_2, \ldots, \eta_n)$
 
 where 1 represents a ball and 0 represents an empty box.
 
