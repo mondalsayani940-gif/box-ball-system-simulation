@@ -80,7 +80,23 @@ Two primary quantities are analysed:
 1. Mean number of solitons versus initial density.
 2. Mean longest-soliton size versus initial density.
 
-The generated figures and CSV datasets are available in the `results/` directory.
+
+The following visualisations illustrate the system dynamics and density-dependent soliton statistics.
+
+### 1. Box–Ball System Space-Time Evolution
+
+![BBS Space-Time Diagram](results/figures/bbs_space_time_diagram.png)
+
+### 2. Mean Soliton Count vs Initial Density
+
+![Soliton Count vs Density](results/figures/soliton_count_vs_density.png)
+
+### 3. Mean Longest Soliton Size vs Initial Density
+
+![Longest Soliton vs Density](results/figures/longest_soliton_vs_density.png)
+
+The figures are generated using the simulation scripts and are available in the `results/figures/` directory. Corresponding numerical data are stored in `results/tables/`.
+
 
 **Interpretation:** These experiments provide finite-size numerical observations. They should not be interpreted as proofs of asymptotic scaling laws or phase-transition behaviour.
 
