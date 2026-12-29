@@ -230,16 +230,56 @@ notebooks/01_box_ball_system_exploration.ipynb
 
 Generated CSV files are stored in `results/tables/`, while plots are stored in `results/figures/`.
 
-## Validation Strategy
 
-The implementation is tested against the following properties:
+## Validation and Testing
 
-1. **Mass conservation:** total ball number remains unchanged after an update.
-2. **Carrier completion:** the carrier becomes empty after processing the padded configuration.
-3. **Soliton-spectrum conservation:** the soliton-size multiset remains unchanged under BBS evolution.
-4. **Isolated soliton motion:** an isolated soliton of size \(s\) translates \(s\) sites to the right in one update.
+The implementation is validated through automated unit tests and deterministic numerical checks.
 
-The finite computational implementation uses a sufficiently long empty tail to represent the infinite empty lattice.
+### 1. Unit Testing
+
+The project includes 17 automated tests covering:
+
+- Empty and invalid configurations.
+- Box–Ball System evolution.
+- Conservation of total ball count.
+- Conservation of the soliton spectrum.
+- Soliton decomposition using repeated adjacent-10 elimination.
+- Soliton-size statistics and longest-soliton extraction.
+- Reproducibility of Monte Carlo experiments.
+
+Run the complete test suite using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### 2. Deterministic Conservation Checks
+
+The conservation test script checks whether:
+
+- The total number of balls remains unchanged.
+- The soliton-size spectrum is preserved under time evolution.
+
+Run:
+
+```bash
+python scripts/run_conservation_tests.py
+```
+
+### 3. Monte Carlo Reproducibility
+
+The density experiments use NumPy's random number generator with a fixed default seed of `2027`.
+
+This ensures that identical experiment parameters and software environments produce reproducible results.
+
+The default experiment uses:
+
+- 9 Bernoulli initial-state densities.
+- 300 boxes per configuration.
+- 100 independent repetitions per density.
+- 900 total Monte Carlo simulations.
+
+Summary statistics and replicate-level results are saved as CSV files.
 
 ## References
 
