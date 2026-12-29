@@ -112,6 +112,23 @@ The simulation generates two datasets:
 The datasets enable further statistical analysis, comparison across initial densities, and reproducibility of the computational experiments.
 
 ### Numerical Results
+## Numerical Results
+
+Monte Carlo experiments were conducted using Bernoulli initial configurations with:
+
+- **System size:** 300 boxes
+- **Density values:** 0.1 to 0.9, in increments of 0.1
+- **Repetitions:** 100 per density
+- **Total configurations:** 900
+- **Random seed:** 2027
+
+### Key observations
+
+- The mean number of solitons increased from **26.45** at density 0.1 to a maximum observed value of **74.87** at density 0.5, before decreasing to **28.08** at density 0.9.
+- The mean longest-soliton size increased from **2.21** at density 0.1 to **240.03** at density 0.9.
+- The simulations show a clear dependence of soliton statistics on the initial ball density.
+
+These are finite-size numerical observations for a system of 300 boxes and 100 repetitions per density. They should not be interpreted as proof of a phase transition or an asymptotic scaling law.
 
 Monte Carlo simulations were conducted using 300 boxes and 100 independent repetitions for each initial density.
 
